@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Shop</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fffaf0;
+}
+
+header {
+    background: #ff69b4;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+nav {
+    background: #ffb6c1;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* dropdown */
+.dropdown {
+    display: inline-block;
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #ffe4e1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    min-width: 150px;
+    z-index: 100;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 5px;
+    color: black;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.dropdown-content a:hover {
+    background: #ff69b4;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.container {
+    padding: 30px;
+    text-align: center;
+}
+
+/* товарні картки */
+.item {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 15px;
+    display: inline-block;
+    width: 220px;
+    background: white;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.item h3 {
+    margin: 10px 0 5px 0;
+    font-size: 1.2em;
+}
+
+.item p {
+    margin: 5px 0 10px 0;
+    font-weight: bold;
+}
+
+.item button {
+    padding: 8px 15px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.item button:hover {
+    background: #ff1493;
+}
+
+/* popup image */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.popup img {
+    display: block;
+    margin: 80px auto;
+    width: 400px;
+    border-radius: 10px;
+}
+
+/* contacts */
+#contacts {
+    display: none;
+    padding: 40px;
+    text-align: center;
+}
+
+#contacts a {
+    text-decoration: none;
+    color: #ff69b4;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+#contacts a:hover {
+    color: #ff1493;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍩 Sweet Shop</h1>
+</header>
+
+<nav>
+<a onclick="showHome()">Главная</a>
+
+<div class="dropdown">
+<a>Каталог</a>
+<div class="dropdown-content">
+<a href="#item1">Изысканный фруктовый набор в шоколаде</a>
+<a href="#item2">Сладкие тюльпаны</a>
+<a href="#item3">Milka бокс</a>
+<a href="#item4">Синий бокс</a>
+<a href="#item5">Black бокс</a>
+<a href="#item6">Любовь</a>
+<a href="#item7">Бокс+открытка</a>
+<a href="#item8">Сердце + игрушка</a>
+<a href="#item9">Мороженое</a>
+<a href="#item10">Чизкейк</a>
+<a href="#item11">Брауни</a>
+<a href="#item12">Пирожное</a>
+</div>
+</div>
+
+<a onclick="showContacts()">Контакты</a>
+</nav>
+
+<div class="container" id="shop">
+
+<!-- товарні картки -->
+<div class="item" id="item1">
+<img src="cake1.jpg" onclick="openImage(this.src)">
+<h3>Изысканный фруктовый набор в шоколаде</h3>
+<p>9999 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item2">
+<img src="donut1.jpg" onclick="openImage(this.src)">
+<h3>Сладкие тюльпаны</h3>
+<p>5000 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item3">
+<img src="cake2.jpg" onclick="openImage(this.src)">
+<h3>Milka бокс</h3>
+<p>13000 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item4">
+<img src="chocolate.jpg" onclick="openImage(this.src)">
+<h3>Синий бокс</h3>
+<p>4900 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item5">
+<img src="cookie.jpg" onclick="openImage(this.src)">
+<h3>Black бокс</h3>
+<p>8000 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item6">
+<img src="muffin.jpg" onclick="openImage(this.src)">
+<h3>Любовь</h3>
+<p>5999 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item7">
+<img src="croissant.jpg" onclick="openImage(this.src)">
+<h3>Бокс+открытка</h3>
+<p>3999 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item8">
+<img src="candies.jpg" onclick="openImage(this.src)">
+<h3>Сердце + игрушка</h3>
+<p>8000 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item9">
+<img src="icecream.jpg" onclick="openImage(this.src)">
+<h3>Мороженое</h3>
+<p>130 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item10">
+<img src="cheesecake.jpg" onclick="openImage(this.src)">
+<h3>Чизкейк</h3>
+<p>300 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item11">
+<img src="brownie.jpg" onclick="openImage(this.src)">
+<h3>Брауни</h3>
+<p>150 руб</p>
+<button>Купить</button>
+</div>
+
+<div class="item" id="item12">
+<img src="pastry.jpg" onclick="openImage(this.src)">
+<h3>Пирожное</h3>
+<p>180 руб</p>
+<button>Купить</button>
+</div>
+
+</div>
+
+<!-- popup -->
+<div class="popup" id="popup" onclick="closeImage()">
+<img id="popupImg">
+</div>
+
+<!-- contacts -->
+<div id="contacts">
+<h2>Контакты</h2>
+<p>Напишите нам в Telegram:</p>
+<a href="https://t.me/yourname" target="_blank">👉 Перейти в Telegram</a>
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("popupImg").src = src;
+}
+
+function closeImage() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function showContacts() {
+    document.getElementById("shop").style.display = "none";
+    document.getElementById("contacts").style.display = "block";
+}
+
+function showHome() {
+    document.getElementById("shop").style.display = "block";
+    document.getElementById("contacts").style.display = "none";
+}
+</script>
+
+</body>
+</html>
